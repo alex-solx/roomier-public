@@ -1,0 +1,54 @@
+---
+// The footer on every page: copyright and the links from PAGES.
+import { PAGES, SITE_NAME } from '../site';
+
+const path = Astro.url.pathname;
+---
+
+<footer class="site-footer">
+  <span>&copy; 2026 {SITE_NAME}</span>
+  <nav aria-label="Footer">
+    <ul>
+      {PAGES.map((p) => (
+        <li>
+          <a href={p.href} aria-current={path === p.href ? 'page' : undefined}>
+            {p.footer}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: 16px max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 8px;
+    text-underline-offset: 3px;
+  }
+  a[aria-current] {
+    color: var(--ink);
+  }
+</style>

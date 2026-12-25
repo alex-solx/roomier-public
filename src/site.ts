@@ -2,15 +2,16 @@
 
 export const SITE_NAME = 'Roomier';
 export const SITE_URL = 'https://getroomier.com';
+export const SUPPORT_EMAIL = 'support@getroomier.com';
 
 /** A published page other than home and 404: `id` is its slug, `nav` and `footer` its link labels. */
 export type SitePage = { id: string; href: string; nav: string; footer: string };
 
 /**
  * Every published page except home and 404, in nav and footer order. Each entry is a page in `src/pages/` and is
- * covered by the smoke suite. Empty until the site grows past its placeholder.
+ * covered by the smoke suite.
  */
-export const PAGES: readonly SitePage[] = [];
+export const PAGES: readonly SitePage[] = [{ id: 'privacy', href: '/privacy/', nav: 'Privacy', footer: 'Privacy' }];
 
 /** The page with this id; throws at build time if it isn't in `pages` (a programmer error). */
 export function pageById(id: string, pages: readonly SitePage[] = PAGES): SitePage {

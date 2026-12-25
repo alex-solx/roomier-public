@@ -6,7 +6,7 @@ This file is the Claude entry point. `AGENTS.md` is the shared agent guide and s
 
 ## What's built
 
-- **Home** (a placeholder that says "Roomier app") and **404**. Nothing else yet.
+- **Home** (a placeholder that says "Roomier app"), **Privacy** (privacy policy for the app and the website) and **404**, with a small shared footer.
 - **SEO foundations** — canonical URLs, trailing slashes, Open Graph cards, sitemap with git-based `lastmod`, `redirects` ready for moved URLs.
 - **Design tokens** — Light and Dark in `src/styles/tokens.css`, following the app's look (native iOS, teal-green accent).
 
@@ -49,7 +49,7 @@ Run one unit file: `npx vitest run tests/site.test.ts`. One e2e test: `npx playw
 
 ## Product law (non-negotiable)
 
-1. **On-device, honestly told.** Roomier's promise is that photos never leave the iPhone. The site matches it: no backend, no account, no cookies, no forms that send data, and no analytics beyond Cloudflare Web Analytics (cookieless, loaded by `Base.astro` on every page). A browser tool processes files on the device. Any third party a page contacts (an analytics beacon, a font host, an embed) is an owner decision and is named on the privacy page in the same change (no privacy page yet: when one is written, it names Cloudflare Web Analytics). Claims about the app match what has shipped in the app. → skill: `astro-system-design`
+1. **On-device, honestly told.** Roomier's promise is that photos never leave the iPhone. The site matches it: no backend, no account, no cookies, no forms that send data, and no analytics beyond Cloudflare Web Analytics (cookieless, loaded by `Base.astro` on every page). A browser tool processes files on the device. Any third party a page contacts (an analytics beacon, a font host, an embed) is an owner decision and is named on the privacy page in the same change Claims about the app match what has shipped in the app. → skill: `astro-system-design`
 2. **Copy law.** English only for now; each piece of copy has one home (`site.ts`, a content collection, or the page that owns it); `lang`/`og:locale` right; every image has meaningful `alt` (or `alt=""` when decorative). No locales without an owner decision. → skill: `i18n`
 3. **Testing law.** Every documented rule, boundary and failure path in TypeScript gets a unit test in the **same change**. Tier 1 (pure logic) ≥ **90 %** line coverage, no silent regression; Tier 2 (page behaviour) is proven in Playwright; Tier 3 (`.astro` markup and CSS) is not unit-tested — extract logic into Tier 1. → skill: `testing-standards`
 4. **Story workflow.** Feature work comes from `docs/WEB-index.md` (site stories are **WEB-NNN**, separate from the app's US-NNN). At most **one** story **In Progress**; statuses are only **New / In Progress / Completed / Archived / Postponed**; status and index change in the same commit as the code. → skills: `user-story-status`, `user-story-creation`

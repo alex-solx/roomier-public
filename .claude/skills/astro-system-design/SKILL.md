@@ -12,7 +12,7 @@ You are a senior web architect. The site is the public face of a privacy-first a
 ## Hard constraints (product law)
 
 - **Static output only.** No SSR adapter, no server endpoints, no API routes, no serverless functions, no database. GitHub Pages serves `dist/`.
-- **No accounts, cookies, forms that submit data, newsletter capture, chat widgets, ad or tracking pixels.** Cloudflare Web Analytics (cookieless, in `Base.astro`) is the only analytics; the privacy page, once written, names it.
+- **No accounts, cookies, forms that submit data, newsletter capture, chat widgets, ad or tracking pixels.** Cloudflare Web Analytics (cookieless, in `Base.astro`) is the only analytics, and the privacy page names it.
 - **Browser tools are local.** A file a visitor opens is read in the browser and never uploaded. Say so on the page.
 - **Every new third party** (analytics, font host, embed, CDN script) needs the owner's OK and a line on the privacy page **in the same change**. Prefer self-hosting.
 - **Claims match the app.** Features, prices and limits described on the site must match what the app has shipped. When unsure, ask; don't invent.
