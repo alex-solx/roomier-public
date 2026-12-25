@@ -20,24 +20,24 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 
 ## 2. Pages (`src/pages/`)
 
-| Route         | File          | What it is                                                          |
-| ------------- | ------------- | ------------------------------------------------------------------- |
-| `/`           | `index.astro` | Home: a placeholder that says "Roomier app"                         |
-| (any unknown) | `404.astro`   | Not-found page GitHub Pages serves for missing addresses; `noindex` |
+| Route         | File            | What it is                                                                 |
+| ------------- | --------------- | -------------------------------------------------------------------------- |
+| `/`           | `index.astro`   | Home: a placeholder that says "Roomier app"                                |
+| `/privacy/`   | `privacy.astro` | Privacy policy for the app and the website; names Cloudflare Web Analytics |
+| (any unknown) | `404.astro`     | Not-found page GitHub Pages serves for missing addresses; `noindex`        |
 
 ## 3. Layouts and components
 
-| Name   | File                     | Responsibility                                                                                        |
-| ------ | ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `Base` | `src/layouts/Base.astro` | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell, Cloudflare Web Analytics |
-
-No components yet.
+| Name         | File                              | Responsibility                                                                                        |
+| ------------ | --------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `Base`       | `src/layouts/Base.astro`          | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell, Cloudflare Web Analytics |
+| `SiteFooter` | `src/components/SiteFooter.astro` | Footer on every page: copyright and the links in `PAGES`                                              |
 
 ## 4. Modules
 
 | Module                   | Responsibility                                                                          | Tier |
 | ------------------------ | --------------------------------------------------------------------------------------- | ---- |
-| `src/site.ts`            | Site name and URL, `PAGES`, `pageById`, `pageTitle`                                     | 1    |
+| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `PAGES`, `pageById`, `pageTitle`                    | 1    |
 | `src/lib/source-file.ts` | `sourceFileFor(url, exists)`: the source file behind a URL, for the sitemap's `lastmod` | 1    |
 
 ## 5. Styles and assets

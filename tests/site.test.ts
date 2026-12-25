@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { PAGES, pageById, pageTitle, SITE_URL, type SitePage } from '../src/site';
 
 describe('PAGES', () => {
+  it('lists the privacy page', () => {
+    expect(pageById('privacy').href).toBe('/privacy/');
+  });
+
   it('uses root-relative URLs with a trailing slash', () => {
     for (const page of PAGES) expect(page.href).toMatch(/^\/[a-z0-9-]+\/$/);
   });
@@ -13,7 +17,6 @@ describe('PAGES', () => {
 });
 
 describe('pageById', () => {
-  // PAGES is empty until the site grows, so the lookup is tested against its own list.
   const pages: SitePage[] = [{ id: 'privacy', href: '/privacy/', nav: 'Privacy', footer: 'Privacy' }];
 
   it('returns the page with that id', () => {

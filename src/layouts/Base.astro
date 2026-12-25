@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import SiteFooter from '../components/SiteFooter.astro';
 import { SITE_NAME } from '../site';
 
 interface Props {
@@ -46,6 +47,7 @@ const image = og.image ? new URL(og.image, Astro.site).href : undefined;
   </head>
   <body>
     <slot />
+    <SiteFooter />
     <!-- Cloudflare Web Analytics -->
     <script
       is:inline

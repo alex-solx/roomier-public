@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageTitle, SUPPORT_EMAIL } from '../site';
+---
+
+<Base
+  title={pageTitle('Privacy Policy')}
+  description="Roomier collects nothing. Your photos stay on your iPhone. The privacy policy for the Roomier app and this website."
+>
+  <main class="body">
+    <h1>Roomier Privacy Policy</h1>
+    <p class="effective">
+      <b>Effective date:</b> December 25, 2026
+    </p>
+
+    <p class="summary">
+      Roomier helps you clean up the photo library on your iPhone, and it does all of that on your iPhone. This policy
+      explains what that means in practice. It's short on purpose.
+    </p>
+
+    <h2>We collect nothing</h2>
+    <p>
+      The Roomier app has no accounts, no servers, no analytics and no advertising. We do not receive, store or process
+      your photos or any other app data. There is nothing to breach, sell or hand over. We simply don't have it.
+    </p>
+
+    <h2>Your photos</h2>
+    <p>
+      If you allow access, Roomier uses Apple's Photos framework to look through your photo library on your iPhone and
+      find what you may no longer need, such as duplicates, similar shots, screenshots and big old videos. All of that
+      work happens on your iPhone. Roomier never uploads your photos or videos, never copies them into the app, and
+      never downloads photos from iCloud to look at them: a photo that isn't on your iPhone is skipped.
+    </p>
+    <p>
+      You can give Roomier access to your whole library or only to the photos you choose, and you can change that at any
+      time in iOS Settings, then Apps, then Roomier, then Photos.
+    </p>
+
+    <h2>Deleting is always your choice</h2>
+    <p>
+      Roomier suggests; it never deletes anything on its own. When you choose to delete, iOS shows its own confirmation,
+      and deleted items go to the Recently Deleted album in Photos, where you can still get them back for a while.
+    </p>
+
+    <h2>What stays on your iPhone</h2>
+    <p>
+      To remember what it has already looked at, Roomier keeps a small list of your library on your iPhone: references
+      to your photos, their sizes and dates, the results of its checks, and the photos you chose to keep. It holds no
+      copies of your photos, no locations and no file names. This list is left out of your iPhone backups, so deleting
+      the app removes it.
+    </p>
+    <p>
+      The number of free deletions you have used is kept in your iPhone's keychain, so that reinstalling the app doesn't
+      reset it. It never leaves your device.
+    </p>
+
+    <h2>Overnight scans and notifications</h2>
+    <p>
+      Roomier can check for new photos overnight while your iPhone is charging. If you allow notifications, it then
+      shows one notification in the morning when there is something to review. That notification is scheduled by the app
+      on your iPhone. There is no push server, and the notification doesn't name any photo, date or place. You can turn
+      overnight scans off in the app's settings and notifications off in iOS Settings.
+    </p>
+
+    <h2>Purchases</h2>
+    <p>
+      The one-time unlock is bought through the App Store and checked by your iPhone with Apple. We don't receive your
+      payment details or your Apple Account; Apple handles the purchase under
+      <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. If you share the unlock with your
+      family through Family Sharing, that is also handled by Apple.
+    </p>
+
+    <h2>This website</h2>
+    <p>
+      This website (not the app) uses Cloudflare Web Analytics to count visits in aggregate: which pages are viewed, the
+      site you came from, your country, your type of device and how fast pages load. It uses no cookies, stores nothing
+      on your device, and does not track individual visitors or follow you across sites. Like any request on the web,
+      the request to Cloudflare carries your IP address; Cloudflare says it does not use it to identify or fingerprint
+      visitors, and its handling is covered by
+      <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>. The Roomier app contains no
+      analytics of any kind.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      Roomier does not knowingly collect data from anyone, including children under 13, because it does not collect data
+      from anyone at all.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy ever changes, the updated version will be posted here with a new effective date. Given the app's
+      design, any change would be to describe something we started doing, which would also be described in the app
+      itself.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .body {
+    max-inline-size: 42rem;
+    margin-inline: auto;
+    padding: clamp(40px, 8vw, 72px) max(20px, env(safe-area-inset-right)) 48px max(20px, env(safe-area-inset-left));
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .effective {
+    margin: 0 0 24px;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  .summary {
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+  }
+  h2 {
+    margin: 32px 0 8px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+</style>
