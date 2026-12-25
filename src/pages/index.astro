@@ -1,0 +1,32 @@
+---
+// Placeholder home page until the real site is designed.
+import Base from '../layouts/Base.astro';
+import { pageTitle } from '../site';
+---
+
+<Base
+  title={pageTitle()}
+  description="Roomier is an iPhone app that helps you clean up your photo library, right on your phone. Coming soon."
+>
+  <main class="hero">
+    <h1>Roomier app</h1>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    place-items: center;
+    min-block-size: 100dvh;
+    padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent-ink);
+  }
+</style>

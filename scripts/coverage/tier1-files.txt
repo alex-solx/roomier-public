@@ -1,0 +1,4 @@
+# Tier 1: pure logic, >= 90% line coverage (scripts/coverage/check.mjs).
+# One path per line, relative to the repo root.
+src/site.ts
+src/lib/source-file.ts

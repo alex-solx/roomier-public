@@ -1,0 +1,54 @@
+---
+// The page GitHub Pages serves for any address that doesn't exist. Links are root-absolute so they work from any depth.
+import Base from '../layouts/Base.astro';
+import { pageTitle } from '../site';
+---
+
+<Base
+  title={pageTitle('Page not found')}
+  description="This page doesn't exist. Go back to the Roomier home page."
+  noindex
+>
+  <main class="intro">
+    <p class="kicker">Error 404</p>
+    <h1>This page doesn't exist.</h1>
+    <p>The address may have a typo, or the page may have moved.</p>
+    <p>
+      <a class="btn" href="/">
+        Go to the home page
+      </a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .intro {
+    max-inline-size: 36rem;
+    margin-inline: auto;
+    padding: clamp(48px, 12vw, 120px) 24px;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    margin: 8px 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    background: var(--accent-ink);
+    color: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

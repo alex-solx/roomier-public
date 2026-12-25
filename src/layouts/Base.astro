@@ -1,0 +1,50 @@
+---
+import '../styles/tokens.css';
+import { SITE_NAME } from '../site';
+
+interface Props {
+  /** The full `<title>` (build it with `pageTitle` from `src/site.ts`). */
+  title: string;
+  description: string;
+  /** Open Graph / Twitter card. Image is a site-root path, e.g. /images/x.jpg?v=1; without one the card has no image. */
+  og?: { type: 'website' | 'article'; title: string; description: string; image?: string };
+  jsonLd?: Record<string, unknown>;
+  /** Keep the page out of search results and leave out its canonical URL (the 404 page). */
+  noindex?: boolean;
+}
+
+const { title, description, jsonLd, noindex = false } = Astro.props;
+// Every page gets a share card: pages without their own fall back to the page title and description.
+const og = Astro.props.og ?? { type: 'website', title, description };
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = og.image ? new URL(og.image, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={og.type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={og.title} />
+    <meta property="og:description" content={og.description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={og.title} />
+    <meta name="twitter:description" content={og.description} />
+    {image && <meta name="twitter:image" content={image} />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 2)} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

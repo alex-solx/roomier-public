@@ -1,0 +1,65 @@
+/*
+ * Design tokens. Light is the default; Dark follows prefers-color-scheme. The look follows the
+ * app: native iOS, system font, teal-green accent. Pages and components use these, never literals.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f8f7;
+  --surface: #ffffff;
+  --ink: #10201d;
+  --ink-soft: #4a5c58;
+  --accent: #0f8a7a;
+  --accent-ink: #0b6e61;
+  --accent-soft: #dff1ed;
+  --line: #d6e2df;
+  --focus-ring: 0 0 0 3px var(--accent);
+
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1413;
+    --surface: #15211f;
+    --ink: #eaf3f1;
+    --ink-soft: #a7bab6;
+    --accent: #3cc7b2;
+    --accent-ink: #5fd6c4;
+    --accent-soft: #163a35;
+    --line: #26413c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 6px;
+}
