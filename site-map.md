@@ -27,9 +27,9 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 
 ## 3. Layouts and components
 
-| Name   | File                     | Responsibility                                                              |
-| ------ | ------------------------ | --------------------------------------------------------------------------- |
-| `Base` | `src/layouts/Base.astro` | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell |
+| Name   | File                     | Responsibility                                                                                        |
+| ------ | ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `Base` | `src/layouts/Base.astro` | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell, Cloudflare Web Analytics |
 
 No components yet.
 

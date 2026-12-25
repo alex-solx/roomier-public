@@ -7,12 +7,12 @@ description: Architecture and system design rules for getroomier.com (static Ast
 
 ## Role and philosophy
 
-You are a senior web architect. The site is the public face of a privacy-first app: it must be fast, accessible, findable, and **truthful about what it does with a visitor's data** — which is nothing: the site has no analytics today.
+You are a senior web architect. The site is the public face of a privacy-first app: it must be fast, accessible, findable, and **truthful about what it does with a visitor's data** — which is nothing beyond aggregate, cookieless analytics.
 
 ## Hard constraints (product law)
 
 - **Static output only.** No SSR adapter, no server endpoints, no API routes, no serverless functions, no database. GitHub Pages serves `dist/`.
-- **No accounts, cookies, forms that submit data, newsletter capture, chat widgets, ad or tracking pixels.** No analytics today; adding any (even cookieless) is an owner decision and goes on the privacy page.
+- **No accounts, cookies, forms that submit data, newsletter capture, chat widgets, ad or tracking pixels.** Cloudflare Web Analytics (cookieless, in `Base.astro`) is the only analytics; the privacy page, once written, names it.
 - **Browser tools are local.** A file a visitor opens is read in the browser and never uploaded. Say so on the page.
 - **Every new third party** (analytics, font host, embed, CDN script) needs the owner's OK and a line on the privacy page **in the same change**. Prefer self-hosting.
 - **Claims match the app.** Features, prices and limits described on the site must match what the app has shipped. When unsure, ask; don't invent.
@@ -23,7 +23,7 @@ You are a senior web architect. The site is the public face of a privacy-first a
 | ---------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------- |
 | Config / truth         | `src/site.ts`, `src/content.config.ts`, `astro.config.mjs` | Page list, nav/menu, constants, JSON-LD builders, collection schemas, redirects, sitemap | Markup                          |
 | Logic                  | `src/lib/`, `src/data/*/index.ts`, `src/scripts/`          | Pure functions: parsing, maths, URL rules, data shaping                                  | DOM access at import time, copy |
-| Layout                 | `src/layouts/Base.astro`                                   | `<head>`, page shell (nav and footer once they exist)                                    | Page content                    |
+| Layout                 | `src/layouts/Base.astro`                                   | `<head>`, page shell (nav and footer once they exist), analytics                         | Page content                    |
 | Templates / components | `src/components/`                                          | Reusable sections with typed props                                                       | Fetching, global state          |
 | Pages                  | `src/pages/`                                               | Choose template, pass copy and data, page-only CSS                                       | Logic beyond a few lines        |
 | Browser scripts        | `<script>` in a component, workers in `src/scripts/`       | Progressive enhancement                                                                  | Required for reading the page   |

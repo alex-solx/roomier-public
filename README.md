@@ -11,7 +11,8 @@ your iPhone: no account, no cloud, no analytics.
 
 ## The site
 
-A static [Astro](https://astro.build) site served by GitHub Pages. No server, no cookies, no tracking.
+A static [Astro](https://astro.build) site served by GitHub Pages. No server, no cookies, no tracking beyond
+cookieless Cloudflare Web Analytics.
 Today it is a single placeholder page.
 
 ## Develop

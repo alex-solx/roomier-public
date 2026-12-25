@@ -1,6 +1,6 @@
 # getroomier.com — Claude guide
 
-**roomier-public** is the public website for **Roomier**, an on-device iPhone photo library cleaner (the app lives in a private repository, `photo-cleaner-app`). The site will explain the app, carry the privacy policy and support contact, and later may host a blog and free browser tools. It is a **static Astro site on GitHub Pages**: no server, no account, no database, no cookies, no tracking.
+**roomier-public** is the public website for **Roomier**, an on-device iPhone photo library cleaner (the app lives in a private repository, `photo-cleaner-app`). The site will explain the app, carry the privacy policy and support contact, and later may host a blog and free browser tools. It is a **static Astro site on GitHub Pages**: no server, no account, no database, no cookies, no tracking beyond Cloudflare Web Analytics.
 
 This file is the Claude entry point. `AGENTS.md` is the shared agent guide and still applies. Project law lives in the skills under `.claude/skills/`. When they conflict with a generic habit, the project law wins.
 
@@ -41,7 +41,7 @@ Run one unit file: `npx vitest run tests/site.test.ts`. One e2e test: `npx playw
 ## Architecture
 
 - **Pages** (`src/pages/`) are thin: they pick a layout/template, pass copy and data, and own their page-specific CSS (shared styles in `src/styles/`).
-- **Layout** `src/layouts/Base.astro` owns `<head>` (meta, canonical, OG, JSON-LD) and the page shell.
+- **Layout** `src/layouts/Base.astro` owns `<head>` (meta, canonical, OG, JSON-LD), the page shell and the Cloudflare Web Analytics beacon.
 - **Templates and components** (`src/components/`, none yet) are typed (`interface Props`), single-purpose and reused; a page never copies another page's markup.
 - **`src/site.ts` is the single source of truth** for the site name, pages, nav and footer labels, the support address and JSON-LD builders. Content collections (`src/content.config.ts`, zod schemas) will hold blog posts when a blog is added.
 - **Logic lives in pure TypeScript** (`src/lib/`, `src/data/`, `src/scripts/`), not in `.astro` frontmatter or inline scripts, so it is unit-tested. Heavy browser work runs in a Web Worker.
@@ -49,7 +49,7 @@ Run one unit file: `npx vitest run tests/site.test.ts`. One e2e test: `npx playw
 
 ## Product law (non-negotiable)
 
-1. **On-device, honestly told.** Roomier's promise is that photos never leave the iPhone. The site matches it: no backend, no account, no cookies, no analytics today, no forms that send data. A browser tool processes files on the device. Any third party a page contacts (an analytics beacon, a font host, an embed) is an owner decision and is named on the privacy page in the same change. Claims about the app match what has shipped in the app. → skill: `astro-system-design`
+1. **On-device, honestly told.** Roomier's promise is that photos never leave the iPhone. The site matches it: no backend, no account, no cookies, no forms that send data, and no analytics beyond Cloudflare Web Analytics (cookieless, loaded by `Base.astro` on every page). A browser tool processes files on the device. Any third party a page contacts (an analytics beacon, a font host, an embed) is an owner decision and is named on the privacy page in the same change (no privacy page yet: when one is written, it names Cloudflare Web Analytics). Claims about the app match what has shipped in the app. → skill: `astro-system-design`
 2. **Copy law.** English only for now; each piece of copy has one home (`site.ts`, a content collection, or the page that owns it); `lang`/`og:locale` right; every image has meaningful `alt` (or `alt=""` when decorative). No locales without an owner decision. → skill: `i18n`
 3. **Testing law.** Every documented rule, boundary and failure path in TypeScript gets a unit test in the **same change**. Tier 1 (pure logic) ≥ **90 %** line coverage, no silent regression; Tier 2 (page behaviour) is proven in Playwright; Tier 3 (`.astro` markup and CSS) is not unit-tested — extract logic into Tier 1. → skill: `testing-standards`
 4. **Story workflow.** Feature work comes from `docs/WEB-index.md` (site stories are **WEB-NNN**, separate from the app's US-NNN). At most **one** story **In Progress**; statuses are only **New / In Progress / Completed / Archived / Postponed**; status and index change in the same commit as the code. → skills: `user-story-status`, `user-story-creation`
