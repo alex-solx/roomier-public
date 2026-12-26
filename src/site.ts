@@ -4,6 +4,13 @@ export const SITE_NAME = 'Roomier';
 export const SITE_URL = 'https://getroomier.com';
 export const SUPPORT_EMAIL = 'support@getroomier.com';
 
+/** Traceata, our private travel journal for iPhone, featured on the home page. */
+export const TRACEATA = {
+  name: 'Traceata',
+  site: 'https://traceata.com/',
+  appStoreUrl: 'https://apps.apple.com/app/id6839419490',
+} as const;
+
 /** A published page other than home and 404: `id` is its slug, `nav` and `footer` its link labels. */
 export type SitePage = { id: string; href: string; nav: string; footer: string };
 
