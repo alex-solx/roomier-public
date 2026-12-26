@@ -20,34 +20,36 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 
 ## 2. Pages (`src/pages/`)
 
-| Route         | File            | What it is                                                                 |
-| ------------- | --------------- | -------------------------------------------------------------------------- |
-| `/`           | `index.astro`   | Home: a placeholder that says "Roomier app"                                |
-| `/privacy/`   | `privacy.astro` | Privacy policy for the app and the website; names Cloudflare Web Analytics |
-| (any unknown) | `404.astro`     | Not-found page GitHub Pages serves for missing addresses; `noindex`        |
+| Route         | File            | What it is                                                                                                        |
+| ------------- | --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `/`           | `index.astro`   | Home: "Roomier app", coming soon to the App Store, and a Traceata feature (App Store badge, link to traceata.com) |
+| `/privacy/`   | `privacy.astro` | Privacy policy for the app and the website; names Cloudflare Web Analytics                                        |
+| (any unknown) | `404.astro`     | Not-found page GitHub Pages serves for missing addresses; `noindex`                                               |
 
 ## 3. Layouts and components
 
-| Name         | File                              | Responsibility                                                                                        |
-| ------------ | --------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `Base`       | `src/layouts/Base.astro`          | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell, Cloudflare Web Analytics |
-| `SiteFooter` | `src/components/SiteFooter.astro` | Footer on every page: copyright and the links in `PAGES`                                              |
+| Name            | File                                 | Responsibility                                                                                        |
+| --------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `Base`          | `src/layouts/Base.astro`             | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell, Cloudflare Web Analytics |
+| `SiteFooter`    | `src/components/SiteFooter.astro`    | Footer on every page: copyright and the links in `PAGES`                                              |
+| `AppStoreBadge` | `src/components/AppStoreBadge.astro` | Apple's official "Download on the App Store" badge linking to the `href` it is given                  |
 
 ## 4. Modules
 
 | Module                   | Responsibility                                                                          | Tier |
 | ------------------------ | --------------------------------------------------------------------------------------- | ---- |
-| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `PAGES`, `pageById`, `pageTitle`                    | 1    |
+| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `TRACEATA` links, `PAGES`, `pageById`, `pageTitle`  | 1    |
 | `src/lib/source-file.ts` | `sourceFileFor(url, exists)`: the source file behind a URL, for the sitemap's `lastmod` | 1    |
 
 ## 5. Styles and assets
 
-| File                    | What                                                         |
-| ----------------------- | ------------------------------------------------------------ |
-| `src/styles/tokens.css` | Design tokens: Light (default) and Dark colours, type, radii |
-| `public/favicon.svg`    | Placeholder icon (teal-green rounded square)                 |
-| `public/robots.txt`     | Allows everything, points at the sitemap                     |
-| `CNAME`                 | The custom domain, `getroomier.com`                          |
+| File                                | What                                                         |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `src/styles/tokens.css`             | Design tokens: Light (default) and Dark colours, type, radii |
+| `public/images/app-store-badge.svg` | Apple's official App Store badge (black, en-US), unaltered   |
+| `public/favicon.svg`                | Placeholder icon (teal-green rounded square)                 |
+| `public/robots.txt`                 | Allows everything, points at the sitemap                     |
+| `CNAME`                             | The custom domain, `getroomier.com`                          |
 
 ## 6. Tooling
 

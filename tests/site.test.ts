@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PAGES, pageById, pageTitle, SITE_URL, type SitePage } from '../src/site';
+import { PAGES, pageById, pageTitle, SITE_URL, TRACEATA, type SitePage } from '../src/site';
 
 describe('PAGES', () => {
   it('lists the privacy page', () => {
@@ -41,5 +41,12 @@ describe('pageTitle', () => {
 describe('SITE_URL', () => {
   it('is the custom domain over https, with no trailing slash', () => {
     expect(SITE_URL).toBe('https://getroomier.com');
+  });
+});
+
+describe('TRACEATA', () => {
+  it('links to its own site and its App Store listing over https', () => {
+    expect(TRACEATA.site).toBe('https://traceata.com/');
+    expect(TRACEATA.appStoreUrl).toMatch(/^https:\/\/apps\.apple\.com\/app\/id\d+$/);
   });
 });

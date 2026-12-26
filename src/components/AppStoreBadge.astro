@@ -1,0 +1,28 @@
+---
+// Apple's official "Download on the App Store" badge (black, en-US), unaltered, from
+// Apple's marketing toolbox. Shown 48px tall; Apple asks for at least 40px on screen.
+interface Props {
+  /** The app's App Store listing. */
+  href: string;
+  /** Names the app for screen readers, e.g. "Download Traceata on the App Store". */
+  label?: string;
+}
+
+const { href, label = 'Download on the App Store' } = Astro.props;
+---
+
+<a class="store-badge" href={href} aria-label={label}>
+  <img src="/images/app-store-badge.svg" width="144" height="48" alt="Download on the App Store" />
+</a>
+
+<style>
+  .store-badge {
+    display: inline-flex;
+    border-radius: 10px;
+  }
+  img {
+    display: block;
+    block-size: 48px;
+    inline-size: auto;
+  }
+</style>
