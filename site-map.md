@@ -45,14 +45,16 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 
 ## 5. Styles and assets
 
-| File                                | What                                                         |
-| ----------------------------------- | ------------------------------------------------------------ |
-| `src/styles/tokens.css`             | Design tokens: Light (default) and Dark colours, type, radii |
-| `public/images/app-store-badge.svg` | Apple's official App Store badge (black, en-US), unaltered   |
-| `public/images/app/*.webp`          | App screenshots for the home page (simulator, sample data)   |
-| `public/favicon.svg`                | Placeholder icon (teal-green rounded square)                 |
-| `public/robots.txt`                 | Allows everything, points at the sitemap                     |
-| `CNAME`                             | The custom domain, `getroomier.com`                          |
+| File                                 | What                                                         |
+| ------------------------------------ | ------------------------------------------------------------ |
+| `src/styles/tokens.css`              | Design tokens: Light (default) and Dark colours, type, radii |
+| `public/images/app-store-badge.svg`  | Apple's official App Store badge (black, en-US), unaltered   |
+| `public/images/app/*.webp`           | App screenshots for the home page (simulator, sample data)   |
+| `public/favicon.svg`                 | Placeholder icon (teal-green rounded square)                 |
+| `public/robots.txt`                  | Allows everything, points at the sitemap                     |
+| `public/googlee4550cc591f2c7d4.html` | Google Search Console ownership check; keep it, unchanged    |
+| `public/BingSiteAuth.xml`            | Bing Webmaster Tools ownership check; keep it, unchanged     |
+| `CNAME`                              | The custom domain, `getroomier.com`                          |
 
 ## 6. Tooling
 
