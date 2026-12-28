@@ -5,49 +5,83 @@ import { pageTitle, SUPPORT_EMAIL } from '../site';
 
 <Base
   title={pageTitle('Privacy Policy')}
-  description="Roomier collects nothing. Your photos stay on your iPhone. The privacy policy for the Roomier app and this website."
+  description="Roomier collects nothing. Your photos and files are never uploaded. The privacy policy for the Roomier app and this website."
 >
   <main class="body">
     <h1>Roomier Privacy Policy</h1>
     <p class="effective">
-      <b>Effective date:</b> December 25, 2026
+      <b>Effective date:</b> December 27, 2026
     </p>
 
     <p class="summary">
-      Roomier helps you clean up the photo library on your iPhone, and it does all of that on your iPhone. This policy
-      explains what that means in practice. It's short on purpose.
+      Roomier helps you clean up your photo library, the folders you pick in Files and, if you connect it, your Dropbox.
+      It does the work on your iPhone, and what it learns stays there. This policy explains what that means in practice.
     </p>
 
     <h2>We collect nothing</h2>
     <p>
-      The Roomier app has no accounts, no servers, no analytics and no advertising. We do not receive, store or process
-      your photos or any other app data. There is nothing to breach, sell or hand over. We simply don't have it.
+      Roomier has no account of its own, no servers, no analytics and no advertising. We do not receive, store or
+      process your photos, your files or any other app data. There is nothing to breach, sell or hand over. We simply
+      don't have it. Apart from Apple's own services, the app connects only to Dropbox, and only if you choose to
+      connect yours.
     </p>
 
     <h2>Your photos</h2>
     <p>
       If you allow access, Roomier uses Apple's Photos framework to look through your photo library on your iPhone and
-      find what you may no longer need, such as duplicates, similar shots, screenshots and big old videos. All of that
-      work happens on your iPhone. Roomier never uploads your photos or videos, never copies them into the app, and
-      never downloads photos from iCloud to look at them: a photo that isn't on your iPhone is skipped.
+      find what you may no longer need. All of that work happens on your iPhone. Roomier never uploads your photos or
+      videos, never copies them into the app, and never downloads photos from iCloud to look at them: a photo that isn't
+      on your iPhone is skipped.
     </p>
     <p>
       You can give Roomier access to your whole library or only to the photos you choose, and you can change that at any
       time in iOS Settings, then Apps, then Roomier, then Photos.
     </p>
 
+    <h2>Your files</h2>
+    <p>
+      Roomier looks only in the folders you pick, on your iPhone, in iCloud Drive or in another app. It reads the names,
+      sizes and dates of the files in them. To find exact copies, it also reads the content of some files that are on
+      your iPhone and keeps a fingerprint of it (a short code that is the same for identical files), not the content. A
+      file that is only in the cloud is listed but never downloaded.
+    </p>
+    <p>
+      You can remove a folder in Roomier's settings at any time. Roomier then forgets what it knew about the files in
+      it; the files themselves are not touched.
+    </p>
+
+    <h2>Your Dropbox</h2>
+    <p>
+      Connecting Dropbox is optional. You sign in on Dropbox's own page, so Roomier never sees your password. The
+      sign-in is kept in your iPhone's keychain and is not synced to your other devices.
+    </p>
+    <p>
+      Roomier then asks Dropbox for your name, your email address and how much space you use, to show which account is
+      connected; for the names, folders, sizes, dates and content fingerprints of your files; and for small previews of
+      your images. Shared folders are left out. All of this stays on your iPhone. The app's requests go straight from
+      your iPhone to Dropbox, never through us, and none of your photos or files are uploaded. How Dropbox handles those
+      requests is covered by <a href="https://www.dropbox.com/privacy">Dropbox's Privacy Policy</a>.
+    </p>
+    <p>
+      You can disconnect in Roomier's settings. Roomier then deletes the sign-in and everything it learned about your
+      Dropbox from your iPhone. Nothing in your Dropbox is deleted. If you plan to delete the app, disconnect first: iOS
+      can keep the sign-in in the keychain after an app is gone.
+    </p>
+
     <h2>Deleting is always your choice</h2>
     <p>
-      Roomier suggests; it never deletes anything on its own. When you choose to delete, iOS shows its own confirmation,
-      and deleted items go to the Recently Deleted album in Photos, where you can still get them back for a while.
+      Roomier suggests; it never deletes anything on its own, and it always asks you to confirm. For photos and videos,
+      iOS shows its own confirmation, and they go to the Recently Deleted album in Photos. Files go to Recently Deleted
+      in the Files app. Dropbox files go to the deleted files in your Dropbox. You can get them back from there for a
+      while.
     </p>
 
     <h2>What stays on your iPhone</h2>
     <p>
-      To remember what it has already looked at, Roomier keeps a small list of your library on your iPhone: references
-      to your photos, their sizes and dates, the results of its checks, and the photos you chose to keep. It holds no
-      copies of your photos, no locations and no file names. This list is left out of your iPhone backups, so deleting
-      the app removes it.
+      To remember what it has already looked at, Roomier keeps a small list on your iPhone: references to your photos
+      and files, their sizes and dates, the results of its checks, and what you chose to keep. For files, that includes
+      their names and folders. It holds no copies of your photos or files, apart from the small Dropbox previews, and no
+      photo locations or photo file names. This list is left out of your iPhone backups, so deleting the app removes it.
     </p>
     <p>
       The number of free deletions you have used is kept in your iPhone's keychain, so that reinstalling the app doesn't
@@ -56,10 +90,11 @@ import { pageTitle, SUPPORT_EMAIL } from '../site';
 
     <h2>Overnight scans and notifications</h2>
     <p>
-      Roomier can check for new photos overnight while your iPhone is charging. If you allow notifications, it then
-      shows one notification in the morning when there is something to review. That notification is scheduled by the app
-      on your iPhone. There is no push server, and the notification doesn't name any photo, date or place. You can turn
-      overnight scans off in the app's settings and notifications off in iOS Settings.
+      Roomier can check for new photos and files overnight while your iPhone is charging, including your Dropbox if you
+      connected it. If you allow notifications, it then shows one notification in the morning when there is something to
+      review. That notification is scheduled by the app on your iPhone. There is no push server, and the notification
+      doesn't name any photo, file, date or place. You can turn overnight scans off in the app's settings and
+      notifications off in iOS Settings.
     </p>
 
     <h2>Purchases</h2>

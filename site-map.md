@@ -20,11 +20,11 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 
 ## 2. Pages (`src/pages/`)
 
-| Route         | File            | What it is                                                                                                        |
-| ------------- | --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `/`           | `index.astro`   | Home: "Roomier app", coming soon to the App Store, and a Traceata feature (App Store badge, link to traceata.com) |
-| `/privacy/`   | `privacy.astro` | Privacy policy for the app and the website; names Cloudflare Web Analytics                                        |
-| (any unknown) | `404.astro`     | Not-found page GitHub Pages serves for missing addresses; `noindex`                                               |
+| Route         | File            | What it is                                                                                                               |
+| ------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/`           | `index.astro`   | Home: what Roomier is, coming soon to the App Store, three app screenshots, and "More from us" (Traceata, InvoicesCraft) |
+| `/privacy/`   | `privacy.astro` | Privacy policy for the app (photos, files, Dropbox) and the website; names Cloudflare Web Analytics                      |
+| (any unknown) | `404.astro`     | Not-found page GitHub Pages serves for missing addresses; `noindex`                                                      |
 
 ## 3. Layouts and components
 
@@ -33,13 +33,15 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 | `Base`          | `src/layouts/Base.astro`             | `<html>`, `<head>` (title, description, canonical, OG, JSON-LD), page shell, Cloudflare Web Analytics |
 | `SiteFooter`    | `src/components/SiteFooter.astro`    | Footer on every page: copyright and the links in `PAGES`                                              |
 | `AppStoreBadge` | `src/components/AppStoreBadge.astro` | Apple's official "Download on the App Store" badge linking to the `href` it is given                  |
+| `AppScreenshot` | `src/components/AppScreenshot.astro` | One 600 x 1304 app screenshot with alt text and a caption; `priority` for the first in view           |
+| `ProductCard`   | `src/components/ProductCard.astro`   | Card for one of our other products: name, one line, links in the slot                                 |
 
 ## 4. Modules
 
-| Module                   | Responsibility                                                                          | Tier |
-| ------------------------ | --------------------------------------------------------------------------------------- | ---- |
-| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `TRACEATA` links, `PAGES`, `pageById`, `pageTitle`  | 1    |
-| `src/lib/source-file.ts` | `sourceFileFor(url, exists)`: the source file behind a URL, for the sitemap's `lastmod` | 1    |
+| Module                   | Responsibility                                                                                             | Tier |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---- |
+| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `TRACEATA` and `INVOICESCRAFT` links, `PAGES`, `pageById`, `pageTitle` | 1    |
+| `src/lib/source-file.ts` | `sourceFileFor(url, exists)`: the source file behind a URL, for the sitemap's `lastmod`                    | 1    |
 
 ## 5. Styles and assets
 
@@ -47,17 +49,19 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 | ----------------------------------- | ------------------------------------------------------------ |
 | `src/styles/tokens.css`             | Design tokens: Light (default) and Dark colours, type, radii |
 | `public/images/app-store-badge.svg` | Apple's official App Store badge (black, en-US), unaltered   |
+| `public/images/app/*.webp`          | App screenshots for the home page (simulator, sample data)   |
 | `public/favicon.svg`                | Placeholder icon (teal-green rounded square)                 |
 | `public/robots.txt`                 | Allows everything, points at the sitemap                     |
 | `CNAME`                             | The custom domain, `getroomier.com`                          |
 
 ## 6. Tooling
 
-| Path                           | What                                                                  |
-| ------------------------------ | --------------------------------------------------------------------- |
-| `e2e/serve.mjs`                | Static server for `dist/` that behaves like GitHub Pages (tests only) |
-| `e2e/pages.ts`                 | `publishedPaths`, `stubThirdParties`, `collectProblems`               |
-| `e2e/smoke.spec.ts`            | Every published page: loads cleanly, SEO basics, axe, no overflow     |
-| `scripts/coverage/check.mjs`   | Tier 1 coverage gate (files in `tier1-files.txt`, `baseline.json`)    |
-| `.github/workflows/ci.yml`     | `npm run verify` on PRs and `dev`                                     |
-| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages on push to `main`                   |
+| Path                           | What                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `e2e/serve.mjs`                | Static server for `dist/` that behaves like GitHub Pages (tests only)  |
+| `e2e/pages.ts`                 | `publishedPaths`, `stubThirdParties`, `collectProblems`                |
+| `e2e/smoke.spec.ts`            | Every published page: loads cleanly, SEO basics, axe, no overflow      |
+| `e2e/home.spec.ts`             | Home: screenshots load, product links, keyboard scrolling of the strip |
+| `scripts/coverage/check.mjs`   | Tier 1 coverage gate (files in `tier1-files.txt`, `baseline.json`)     |
+| `.github/workflows/ci.yml`     | `npm run verify` on PRs and `dev`                                      |
+| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages on push to `main`                    |

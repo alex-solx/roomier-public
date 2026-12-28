@@ -11,6 +11,12 @@ export const TRACEATA = {
   appStoreUrl: 'https://apps.apple.com/app/id6839419490',
 } as const;
 
+/** InvoicesCraft, our free invoice, quote and PDF tools site, featured on the home page. */
+export const INVOICESCRAFT = {
+  name: 'InvoicesCraft',
+  site: 'https://invoicescraft.com/',
+} as const;
+
 /** A published page other than home and 404: `id` is its slug, `nav` and `footer` its link labels. */
 export type SitePage = { id: string; href: string; nav: string; footer: string };
 
