@@ -1,0 +1,46 @@
+---
+// One screenshot of the app with a short caption. Files are 600 x 1304 WebP in public/images/app/.
+interface Props {
+  /** Site-root path of the image. */
+  src: string;
+  /** What the screen shows, for people who can't see it. */
+  alt: string;
+  caption: string;
+  /** Load straight away at high priority; for the screenshot that is in view first. */
+  priority?: boolean;
+}
+
+const { src, alt, caption, priority = false } = Astro.props;
+---
+
+<figure>
+  <img
+    src={src}
+    alt={alt}
+    width="600"
+    height="1304"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+    text-align: center;
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+  }
+  figcaption {
+    margin-block-start: 14px;
+    color: var(--ink-soft);
+    text-wrap: balance;
+  }
+</style>

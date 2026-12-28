@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PAGES, pageById, pageTitle, SITE_URL, TRACEATA, type SitePage } from '../src/site';
+import { INVOICESCRAFT, PAGES, pageById, pageTitle, SITE_URL, TRACEATA, type SitePage } from '../src/site';
 
 describe('PAGES', () => {
   it('lists the privacy page', () => {
@@ -48,5 +48,12 @@ describe('TRACEATA', () => {
   it('links to its own site and its App Store listing over https', () => {
     expect(TRACEATA.site).toBe('https://traceata.com/');
     expect(TRACEATA.appStoreUrl).toMatch(/^https:\/\/apps\.apple\.com\/app\/id\d+$/);
+  });
+});
+
+describe('INVOICESCRAFT', () => {
+  it('links to its own site over https', () => {
+    expect(INVOICESCRAFT.name).toBe('InvoicesCraft');
+    expect(INVOICESCRAFT.site).toBe('https://invoicescraft.com/');
   });
 });
