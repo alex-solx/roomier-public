@@ -2,3 +2,4 @@
 # One path per line, relative to the repo root.
 src/site.ts
 src/lib/source-file.ts
+src/lib/indexnow.ts

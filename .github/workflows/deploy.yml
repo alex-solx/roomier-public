@@ -36,3 +36,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Asks Bing and other IndexNow search engines to crawl the published pages again.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    # A search engine being down must not mark a finished deploy as failed.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/indexnow.mjs

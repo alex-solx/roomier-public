@@ -7,7 +7,7 @@ This file is the Claude entry point. `AGENTS.md` is the shared agent guide and s
 ## What's built
 
 - **Home** (what Roomier is in a few lines, coming soon to the App Store, three app screenshots, and "More from us" with cards for Traceata and InvoicesCraft), **Privacy** (privacy policy for the app and the website) and **404**, with a small shared footer.
-- **SEO foundations** — canonical URLs, trailing slashes, Open Graph cards, sitemap with git-based `lastmod`, `redirects` ready for moved URLs.
+- **SEO foundations** — canonical URLs, trailing slashes, Open Graph cards, sitemap with git-based `lastmod`, link-preview image, structured data, IndexNow on deploy, `redirects` ready for moved URLs.
 - **Design tokens** — Light and Dark in `src/styles/tokens.css`, following the app's look (native iOS, teal-green accent).
 
 `site-map.md` lists every page, component and module.

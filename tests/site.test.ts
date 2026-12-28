@@ -1,5 +1,17 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { INVOICESCRAFT, PAGES, pageById, pageTitle, SITE_URL, TRACEATA, type SitePage } from '../src/site';
+import {
+  homeJsonLd,
+  INDEXNOW_KEY,
+  INVOICESCRAFT,
+  PAGES,
+  pageById,
+  pageTitle,
+  SITE_URL,
+  SUPPORT_EMAIL,
+  TRACEATA,
+  type SitePage,
+} from '../src/site';
 
 describe('PAGES', () => {
   it('lists the privacy page', () => {
@@ -29,8 +41,8 @@ describe('pageById', () => {
 });
 
 describe('pageTitle', () => {
-  it('is the site name alone on the home page', () => {
-    expect(pageTitle()).toBe('Roomier');
+  it('says what the app does on the home page', () => {
+    expect(pageTitle()).toBe('Roomier: free up space on your iPhone');
   });
 
   it('puts the page title before the site name', () => {
@@ -55,5 +67,37 @@ describe('INVOICESCRAFT', () => {
   it('links to its own site over https', () => {
     expect(INVOICESCRAFT.name).toBe('InvoicesCraft');
     expect(INVOICESCRAFT.site).toBe('https://invoicescraft.com/');
+  });
+});
+
+describe('homeJsonLd', () => {
+  it('names the site and its publisher, with absolute URLs', () => {
+    expect(homeJsonLd()).toEqual({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
+          name: 'Roomier',
+          url: `${SITE_URL}/`,
+          logo: `${SITE_URL}/icon-192.png`,
+          email: SUPPORT_EMAIL,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE_URL}/#website`,
+          name: 'Roomier',
+          url: `${SITE_URL}/`,
+          publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+      ],
+    });
+  });
+});
+
+describe('INDEXNOW_KEY', () => {
+  it('is served as a text file at the site root, holding the key itself', () => {
+    expect(INDEXNOW_KEY).toMatch(/^[a-f0-9]{32}$/);
+    expect(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8').trim()).toBe(INDEXNOW_KEY);
   });
 });
