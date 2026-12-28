@@ -38,32 +38,36 @@ The catalogue of everything on getroomier.com and where it lives. Read it before
 
 ## 4. Modules
 
-| Module                   | Responsibility                                                                                             | Tier |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---- |
-| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `TRACEATA` and `INVOICESCRAFT` links, `PAGES`, `pageById`, `pageTitle` | 1    |
-| `src/lib/source-file.ts` | `sourceFileFor(url, exists)`: the source file behind a URL, for the sitemap's `lastmod`                    | 1    |
+| Module                   | Responsibility                                                                                                                                                     | Tier |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
+| `src/site.ts`            | Site name and URL, `SUPPORT_EMAIL`, `TRACEATA` and `INVOICESCRAFT` links, `PAGES`, `pageById`, `pageTitle`, `HOME_TITLE`, `OG_IMAGE`, `INDEXNOW_KEY`, `homeJsonLd` | 1    |
+| `src/lib/source-file.ts` | `sourceFileFor(url, exists)`: the source file behind a URL, for the sitemap's `lastmod`                                                                            | 1    |
+| `src/lib/indexnow.ts`    | `locsFromSitemap` and `indexNowBody`: which URLs to send to IndexNow                                                                                               | 1    |
 
 ## 5. Styles and assets
 
-| File                                 | What                                                         |
-| ------------------------------------ | ------------------------------------------------------------ |
-| `src/styles/tokens.css`              | Design tokens: Light (default) and Dark colours, type, radii |
-| `public/images/app-store-badge.svg`  | Apple's official App Store badge (black, en-US), unaltered   |
-| `public/images/app/*.webp`           | App screenshots for the home page (simulator, sample data)   |
-| `public/favicon.svg`                 | Placeholder icon (teal-green rounded square)                 |
-| `public/robots.txt`                  | Allows everything, points at the sitemap                     |
-| `public/googlee4550cc591f2c7d4.html` | Google Search Console ownership check; keep it, unchanged    |
-| `public/BingSiteAuth.xml`            | Bing Webmaster Tools ownership check; keep it, unchanged     |
-| `CNAME`                              | The custom domain, `getroomier.com`                          |
+| File                                                                           | What                                                            |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `src/styles/tokens.css`                                                        | Design tokens: Light (default) and Dark colours, type, radii    |
+| `public/images/app-store-badge.svg`                                            | Apple's official App Store badge (black, en-US), unaltered      |
+| `public/images/app/*.webp`                                                     | App screenshots for the home page (simulator, sample data)      |
+| `public/favicon.ico`, `favicon-48.png`, `icon-192.png`, `apple-touch-icon.png` | The app icon, for browser tabs, search results and home screens |
+| `public/images/og.png`                                                         | Link-preview image, 1200 x 630 (`OG_IMAGE`)                     |
+| `public/robots.txt`                                                            | Allows everything, points at the sitemap                        |
+| `public/googlee4550cc591f2c7d4.html`                                           | Google Search Console ownership check; keep it, unchanged       |
+| `public/BingSiteAuth.xml`                                                      | Bing Webmaster Tools ownership check; keep it, unchanged        |
+| `public/11d3b3eaed77ffb15773624769ca43df.txt`                                  | IndexNow ownership key; must match `INDEXNOW_KEY`               |
+| `CNAME`                                                                        | The custom domain, `getroomier.com`                             |
 
 ## 6. Tooling
 
-| Path                           | What                                                                   |
-| ------------------------------ | ---------------------------------------------------------------------- |
-| `e2e/serve.mjs`                | Static server for `dist/` that behaves like GitHub Pages (tests only)  |
-| `e2e/pages.ts`                 | `publishedPaths`, `stubThirdParties`, `collectProblems`                |
-| `e2e/smoke.spec.ts`            | Every published page: loads cleanly, SEO basics, axe, no overflow      |
-| `e2e/home.spec.ts`             | Home: screenshots load, product links, keyboard scrolling of the strip |
-| `scripts/coverage/check.mjs`   | Tier 1 coverage gate (files in `tier1-files.txt`, `baseline.json`)     |
-| `.github/workflows/ci.yml`     | `npm run verify` on PRs and `dev`                                      |
-| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages on push to `main`                    |
+| Path                           | What                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| `e2e/serve.mjs`                | Static server for `dist/` that behaves like GitHub Pages (tests only)   |
+| `e2e/pages.ts`                 | `publishedPaths`, `stubThirdParties`, `collectProblems`                 |
+| `e2e/smoke.spec.ts`            | Every published page: loads cleanly, SEO basics, axe, no overflow       |
+| `e2e/home.spec.ts`             | Home: screenshots load, product links, keyboard scrolling of the strip  |
+| `scripts/coverage/check.mjs`   | Tier 1 coverage gate (files in `tier1-files.txt`, `baseline.json`)      |
+| `scripts/indexnow.mjs`         | Sends the live sitemap's URLs to IndexNow (run by the deploy workflow)  |
+| `.github/workflows/ci.yml`     | `npm run verify` on PRs and `dev`                                       |
+| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages on push to `main`, then tell IndexNow |

@@ -4,12 +4,13 @@ import AppScreenshot from '../components/AppScreenshot.astro';
 import AppStoreBadge from '../components/AppStoreBadge.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Base from '../layouts/Base.astro';
-import { INVOICESCRAFT, pageTitle, TRACEATA } from '../site';
+import { homeJsonLd, INVOICESCRAFT, pageTitle, TRACEATA } from '../site';
 ---
 
 <Base
   title={pageTitle()}
   description="Roomier is an iPhone app that helps you free up space in your photo library, your files and your Dropbox. Coming soon to the App Store."
+  jsonLd={homeJsonLd()}
 >
   <main>
     <section class="hero">
